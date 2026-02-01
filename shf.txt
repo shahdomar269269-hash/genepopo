@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>GenePop BioLab</title>
+
+<link rel="manifest" href="manifest.json">
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0a192f;
+color:white;
+text-align:center;
+}
+
+.screen{display:none;padding:20px}
+.active{display:block}
+
+button{
+display:block;
+width:90%;
+margin:10px auto;
+padding:14px;
+font-size:18px;
+border-radius:12px;
+border:none;
+background:#06d6a0;
+color:black;
+}
+
+h1{color:#00e5ff}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div id="home" class="screen active">
+<h1>🧬 GenePop BioLab</h1>
+<p>Developed by genepop 👩‍🔬</p>
+
+<button onclick="openScreen('dna')">DNA Lab</button>
+<button onclick="openScreen('punnett')">Punnett Square</button>
+<button onclick="openScreen('immune')">Immunity Quiz</button>
+<button onclick="openScreen('crispr')">CRISPR Lab</button>
+</div>
+
+<!-- DNA -->
+<div id="dna" class="screen">
+<h2>DNA Pairing</h2>
+<p>A pairs with ؟</p>
+<button onclick="check(true)">T</button>
+<button onclick="check(false)">G</button>
+<button onclick="back()">⬅ رجوع</button>
+</div>
+
+<!-- PUNNETT -->
+<div id="punnett" class="screen">
+<h2>Punnett Square Aa × Aa</h2>
+<input id="a" placeholder="AA">
+<input id="b" placeholder="Aa">
+<input id="c" placeholder="Aa">
+<input id="d" placeholder="aa">
+<button onclick="punnettCheck()">Check</button>
+<button onclick="back()">⬅ رجوع</button>
+</div>
+
+<!-- IMMUNE -->
+<div id="immune" class="screen">
+<h2>Which cell kills viruses?</h2>
+<button onclick="check(true)">T cell</button>
+<button onclick="check(false)">RBC</button>
+<button onclick="back()">⬅ رجوع</button>
+</div>
+
+<!-- CRISPR -->
+<div id="crispr" class="screen">
+<h2>CRISPR Editing</h2>
+<p>ATG<strong style="color:red">T</strong>CG → ؟</p>
+<button onclick="check(true)">ATGCG</button>
+<button onclick="check(false)">ATGTCG</button>
+<button onclick="back()">⬅ رجوع</button>
+</div>
+
+<script>
+let score = localStorage.getItem("genepop_score") || 0;
+
+function openScreen(id){
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+function back(){ openScreen('home'); }
+
+function check(ok){
+if(ok){ alert("✅ Correct"); score++; }
+else alert("❌ Wrong");
+localStorage.setItem("genepop_score",score);
+}
+
+function punnettCheck(){
+let ok=(a.value=="AA" && b.value=="Aa" && c.value=="Aa" && d.value=="aa");
+check(ok);
+}
+
+if("serviceWorker" in navigator){
+navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+
+</body>
+</html>
